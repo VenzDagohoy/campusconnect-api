@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Student;
 
@@ -13,20 +12,24 @@ class StudentSeeder extends Seeder
      */
     public function run(): void
     {
-        Student::create([
-            'name' => 'Juan Dela Cruz',
-            'email' => 'juan@nemsu.edu.ph',
-            'course' => 'BSCS',
-            'year_level' => 3,
-            'student_number' => '23-00862',
-        ]);
+        Student::firstOrCreate(
+            ['student_number' => '23-00862'],
+            [
+                'name' => 'Juan Dela Cruz',
+                'email' => 'juan@nemsu.edu.ph',
+                'course' => 'BSCS',
+                'year_level' => 3,
+            ]
+        );
 
-        Student::create([
-            'name' => 'Maria Santos',
-            'email' => 'maria@nemsu.edu.ph',
-            'course' => 'BSCS',
-            'year_level' => 2,
-            'student_number' => '23-00863',
-        ]);
+        Student::firstOrCreate(
+            ['student_number' => '23-00863'],
+            [
+                'name' => 'Maria Santos',
+                'email' => 'maria@nemsu.edu.ph',
+                'course' => 'BSCS',
+                'year_level' => 2,
+            ]
+        );
     }
 }

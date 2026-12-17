@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             EventSeeder::class,
             ScheduleSeeder::class,
             NotificationSeeder::class,
+            StudentSeeder::class,
         ]);
     }
 }
